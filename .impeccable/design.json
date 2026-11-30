@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T00:00:00Z",
+  "title": "Design System: Periodify",
+  "extensions": {
+    "colorMeta": {
+      "ground": { "role": "neutral", "displayName": "Night Ground", "canonical": "#08090c", "tonalRamp": ["#030405", "#08090c", "#121418", "#1e2026", "#3a3d44", "#62656c", "#9a9ca1", "#e6e7e9"] },
+      "ground-raised": { "role": "neutral", "displayName": "Raised Night", "canonical": "#0c0f14", "tonalRamp": ["#05070a", "#0c0f14", "#161a21", "#232831", "#3f4550", "#676d78", "#9ea3ab", "#e7e9ec"] },
+      "surface": { "role": "neutral", "displayName": "Player Night", "canonical": "#0b0e13", "tonalRamp": ["#040609", "#0b0e13", "#151920", "#222730", "#3e444f", "#666c77", "#9da2aa", "#e7e8eb"] },
+      "surface-hi": { "role": "neutral", "displayName": "Lifted Night", "canonical": "#121820", "tonalRamp": ["#06090d", "#121820", "#1c232d", "#2a323e", "#46505d", "#6e7783", "#a3aab3", "#e8ebee"] },
+      "midnight": { "role": "neutral", "displayName": "Midnight", "canonical": "#13223a", "tonalRamp": ["#070d17", "#13223a", "#1c3050", "#284166", "#45608a", "#6d86ab", "#a4b5cf", "#e6ecf4"] },
+      "midnight-pool": { "role": "neutral", "displayName": "Midnight Pool", "canonical": "#20385e", "tonalRamp": ["#0a1220", "#13223a", "#20385e", "#2e4a78", "#4b6896", "#738dB5", "#a9bad6", "#e7edf6"] },
+      "ivory": { "role": "neutral", "displayName": "Warm Ivory", "canonical": "#ece4d3", "tonalRamp": ["#2a2720", "#4a453a", "#6e685a", "#948d7d", "#bdb5a5", "#d6cebd", "#ece4d3", "#f8f4ec"] },
+      "ivory-dim": { "role": "neutral", "displayName": "Dim Ivory", "canonical": "#bdb5a5", "tonalRamp": ["#26231d", "#433f36", "#655f53", "#8c8679", "#bdb5a5", "#d2cbbd", "#e6e0d4", "#f6f3ee"] },
+      "mute": { "role": "neutral", "displayName": "Mute", "canonical": "#8c8679", "tonalRamp": ["#1f1d19", "#38352f", "#5c584f", "#8c8679", "#a7a194", "#c1bcb1", "#dbd7cf", "#f3f1ed"] },
+      "faint": { "role": "neutral", "displayName": "Faint", "canonical": "#5c584f", "tonalRamp": ["#161512", "#2a2824", "#423f39", "#5c584f", "#7c776d", "#a09b91", "#c8c4bc", "#eeece8"] },
+      "line": { "role": "neutral", "displayName": "Hairline", "canonical": "rgba(236, 228, 211, 0.11)" },
+      "line-strong": { "role": "neutral", "displayName": "Strong Hairline", "canonical": "rgba(236, 228, 211, 0.22)" },
+      "gold": { "role": "primary", "displayName": "Muted Record Gold", "canonical": "#c8a96e", "tonalRamp": ["#2b2314", "#4a3c22", "#6f5b35", "#9e8452", "#c8a96e", "#dcc08a", "#ead8b4", "#f8f1e3"] },
+      "gold-hi": { "role": "primary", "displayName": "Pale Gold", "canonical": "#dcc08a" },
+      "gold-lo": { "role": "primary", "displayName": "Burnished Gold", "canonical": "#9e8452" },
+      "amber": { "role": "secondary", "displayName": "Lamp Amber", "canonical": "#d68a4b", "tonalRamp": ["#2e1b0d", "#512f16", "#7a4722", "#a96434", "#d68a4b", "#e4a877", "#efcaa9", "#faeee3"] },
+      "red": { "role": "tertiary", "displayName": "Muted Brick Red", "canonical": "#c4685a", "tonalRamp": ["#2b1411", "#4c231e", "#72352d", "#9b4b3f", "#c4685a", "#d68e83", "#e6b9b2", "#f7e9e7"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The hero question; balanced wrap." },
+      "display-context": { "displayName": "Display Context", "purpose": "The context spread title." },
+      "numeral": { "displayName": "Numeral", "purpose": "The selected decade readout; rolls vertically on change." },
+      "headline": { "displayName": "Headline", "purpose": "Station country; tracks heading, footer line, saved and dialog headings in the same register at 26 to 40px." },
+      "title": { "displayName": "Title", "purpose": "Decade note pull-quote led by a 40px gold hairline; search results and saved items at 20 to 22px." },
+      "body-lede": { "displayName": "Body Lede", "purpose": "Hero lede (30ch) and context subhead." },
+      "body": { "displayName": "Body", "purpose": "Station note (36ch), facts, track titles at 500." },
+      "ui": { "displayName": "UI", "purpose": "Buttons, nav, now-playing title (500 to 600, 13.5 to 14px)." },
+      "label": { "displayName": "Label", "purpose": "Sentence-case dt terms, meta, captions, times, decade labels; tabular figures where numbers tick." }
+    },
+    "shadows": [
+      { "name": "hover-settle", "value": "0 8px 20px -10px rgba(0, 0, 0, 0.9)", "purpose": "Primary button hover only." },
+      { "name": "sheet-edge", "value": "-24px 0 60px -30px rgba(0, 0, 0, 0.8)", "purpose": "Saved sheet." },
+      { "name": "dialog-float", "value": "0 30px 80px -20px rgba(0, 0, 0, 0.85)", "purpose": "About dialog." },
+      { "name": "toast-float", "value": "0 10px 30px -12px rgba(0, 0, 0, 0.9)", "purpose": "Toast." },
+      { "name": "ground-knockout", "value": "0 0 0 3px var(--ground)", "purpose": "Separates the gold ruler dot from the baseline." }
+    ],
+    "motion": [
+      { "name": "ease", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Expo-out easing for every transition and animation." },
+      { "name": "fast", "value": "160ms", "purpose": "Hover colour and border changes, presses." },
+      { "name": "med", "value": "320ms", "purpose": "Icon nudges, toast, status dot." },
+      { "name": "slow", "value": "640ms", "purpose": "Ruler indicator slide, sheet and dialog entrances." },
+      { "name": "numeral-roll", "value": "420ms", "purpose": "Decade numeral rolls in from the direction of travel." },
+      { "name": "station-fade", "value": "380ms", "purpose": "Station body cross-fades up on place or decade change." },
+      { "name": "cover-spin", "value": "5.4s linear infinite", "purpose": "Record cover turns only while playing; off under reduced motion." }
+    ],
+    "breakpoints": [
+      { "name": "phone", "value": "max-width: 720px" },
+      { "name": "compact-status", "value": "max-width: 860px" },
+      { "name": "landscape-tablet", "value": "721px to 1100px, landscape" },
+      { "name": "portrait-tablet", "value": "max-width: 1100px" },
+      { "name": "short-laptop", "value": "min-width: 1101px and max-height: 800px" },
+      { "name": "desktop", "value": "min-width: 1101px" }
+    ],
+    "assets": [
+      { "path": "assets/globe/textures/earth_day_4096.jpg, earth_night_2048.jpg, earth_spec_2048.png, earth_clouds_2048.png, land_mask_2048.png", "provenance": "Pre-existing; generated by radiooo-assets/tools/make_textures.py and make_land.py from hand-simplified land outlines." },
+      { "path": "assets/favicon.svg", "provenance": "Authored SVG in the Stage 1 build." },
+      { "path": "assets/icons/sprite.svg", "provenance": "Pre-existing; generated by radiooo-assets/tools/make_icons.py, 24px grid, 1.5 stroke." },
+      { "path": "*.png at project root", "provenance": "Old audit captures, not shipping assets." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one gold action in a cluster, e.g. Play a preview.",
+      "html": "<button class=\"ds-btn-primary\"><svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"currentColor\"><path d=\"M7 4.5v15l12-7.5z\"/></svg><span>Play a preview</span></button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 9px; height: 44px; padding: 0 20px 0 16px; border: 0; border-radius: 999px; background: var(--gold, #c8a96e); color: var(--ground, #08090c); font: 600 14px/1 var(--sans, 'Schibsted Grotesk', sans-serif); cursor: pointer; transition: background 160ms, transform 160ms cubic-bezier(0.16,1,0.3,1), box-shadow 320ms; } .ds-btn-primary:hover { background: var(--gold-hi, #dcc08a); box-shadow: 0 8px 20px -10px rgba(0,0,0,0.9); } .ds-btn-primary:active { transform: scale(0.97); background: var(--gold-lo, #9e8452); } .ds-btn-primary:focus-visible { outline: 1px solid var(--gold, #c8a96e); outline-offset: 4px; }"
+    },
+    {
+      "name": "Text Button",
+      "kind": "button",
+      "refersTo": "button-text",
+      "description": "Secondary action with a gold trailing arrow.",
+      "html": "<button class=\"ds-btn-text\"><span>Read the context</span><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button>",
+      "css": ".ds-btn-text { display: inline-flex; align-items: center; gap: 8px; padding: 6px 0; border: 0; background: none; color: var(--ivory, #ece4d3); font: 500 14px/1 var(--sans, 'Schibsted Grotesk', sans-serif); cursor: pointer; transition: color 160ms; } .ds-btn-text svg { color: var(--gold, #c8a96e); transition: transform 320ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-text:hover { color: var(--gold-hi, #dcc08a); } .ds-btn-text:hover svg { transform: translateX(3px); } .ds-btn-text:focus-visible { outline: 1px solid var(--gold, #c8a96e); outline-offset: 4px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Hairline pill toggle, e.g. Save.",
+      "html": "<button class=\"ds-btn-outline\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"><path d=\"M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z\"/></svg><span>Save</span></button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px 0 13px; border: 1px solid var(--line-strong, rgba(236,228,211,0.22)); border-radius: 999px; background: none; color: var(--ivory-dim, #bdb5a5); font: 500 13.5px/1 var(--sans, 'Schibsted Grotesk', sans-serif); cursor: pointer; transition: color 160ms, border-color 160ms, transform 160ms; } .ds-btn-outline:hover { color: var(--ivory, #ece4d3); border-color: var(--gold, #c8a96e); } .ds-btn-outline:active { transform: scale(0.96); } .ds-btn-outline[aria-pressed=\"true\"] { color: var(--gold, #c8a96e); border-color: var(--gold-lo, #9e8452); } .ds-btn-outline[aria-pressed=\"true\"] svg { fill: currentColor; } .ds-btn-outline:focus-visible { outline: 1px solid var(--gold, #c8a96e); outline-offset: 4px; }"
+    },
+    {
+      "name": "Main Navigation",
+      "kind": "nav",
+      "refersTo": "nav-item",
+      "description": "Hairline pill of text items; active item gets an ivory wash and a gold icon.",
+      "html": "<nav class=\"ds-nav\"><button class=\"ds-nav-item is-active\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M4 12h16M12 4c2.5 2.5 2.5 13.5 0 16M12 4c-2.5 2.5-2.5 13.5 0 16\"/></svg><span>Globe</span></button><button class=\"ds-nav-item\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><path d=\"M5 5h14M5 10h14M5 15h9\"/></svg><span>Context</span></button><button class=\"ds-nav-item\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"><circle cx=\"11\" cy=\"11\" r=\"6\"/><path d=\"M20 20l-4.5-4.5\"/></svg><span>Search</span></button></nav>",
+      "css": ".ds-nav { display: inline-flex; gap: 2px; padding: 4px; border: 1px solid var(--line, rgba(236,228,211,0.11)); border-radius: 999px; background: rgba(8,9,12,0.6); } .ds-nav-item { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 15px; border: 0; border-radius: 999px; background: none; color: var(--ivory-dim, #bdb5a5); font: 500 13.5px/1 var(--sans, 'Schibsted Grotesk', sans-serif); cursor: pointer; transition: color 160ms, background 160ms; } .ds-nav-item svg { color: var(--mute, #8c8679); transition: color 160ms; } .ds-nav-item:hover { color: var(--ivory, #ece4d3); background: rgba(236,228,211,0.05); } .ds-nav-item.is-active { color: var(--ivory, #ece4d3); background: rgba(236,228,211,0.09); } .ds-nav-item.is-active svg { color: var(--gold, #c8a96e); } .ds-nav-item:active { transform: scale(0.97); } .ds-nav-item:focus-visible { outline: 1px solid var(--gold, #c8a96e); outline-offset: 4px; }"
+    },
+    {
+      "name": "Timeline Ruler",
+      "kind": "custom",
+      "refersTo": "timeline-ruler",
+      "description": "Signature: ruled decades with yearly ticks, a sliding gold indicator and a didone numeral readout.",
+      "html": "<div class=\"ds-timeline\"><div class=\"ds-readout\"><strong>1970s</strong><span>1970 – 1979</span></div><div class=\"ds-ruler\" style=\"--i:2\"><button>1950</button><button>1960</button><button aria-checked=\"true\">1970</button><button>1980</button><button>1990</button><i class=\"ds-indicator\"></i></div></div>",
+      "css": ".ds-timeline { display: grid; grid-template-columns: 9rem 1fr; align-items: end; gap: 32px; padding: 18px 0 20px; border-top: 1px solid var(--line, rgba(236,228,211,0.11)); color: var(--ivory, #ece4d3); } .ds-readout { display: grid; gap: 4px; } .ds-readout strong { font: 400 46px/1.08 var(--display, 'Bodoni Moda', serif); letter-spacing: -0.02em; } .ds-readout span { color: var(--mute, #8c8679); font: 400 13px/1.4 var(--sans, 'Schibsted Grotesk', sans-serif); font-variant-numeric: tabular-nums; } .ds-ruler { position: relative; display: flex; border-top: 1px solid var(--line-strong, rgba(236,228,211,0.22)); } .ds-ruler button { position: relative; flex: 1; height: 54px; padding: 0; border: 0; background: linear-gradient(to right, rgba(236,228,211,0.22) 1px, transparent 1px) 0 0 / 10% 7px repeat-x; color: var(--mute, #8c8679); font: 400 13px/1 var(--sans, 'Schibsted Grotesk', sans-serif); font-variant-numeric: tabular-nums; text-align: left; display: flex; align-items: flex-end; padding-bottom: 6px; cursor: pointer; transition: color 160ms; } .ds-ruler button::after { content: ''; position: absolute; top: 0; left: 0; width: 1px; height: 15px; background: rgba(236,228,211,0.5); } .ds-ruler button:hover { color: var(--ivory, #ece4d3); } .ds-ruler button[aria-checked=\"true\"] { color: var(--ivory, #ece4d3); font-weight: 600; } .ds-ruler button:focus-visible { outline: 1px solid var(--gold, #c8a96e); outline-offset: 2px; } .ds-indicator { position: absolute; top: -2px; left: 0; width: 20%; height: 3px; background: var(--gold, #c8a96e); transform: translateX(calc(var(--i) * 100%)); transition: transform 640ms cubic-bezier(0.16,1,0.3,1); } .ds-indicator::after { content: ''; position: absolute; top: -3px; left: -4px; width: 9px; height: 9px; border-radius: 50%; background: var(--gold, #c8a96e); box-shadow: 0 0 0 3px var(--ground, #08090c); }"
+    },
+    {
+      "name": "Player Bar",
+      "kind": "custom",
+      "refersTo": "player-bar",
+      "description": "Flat fixed player: drawn record cover, now-playing, transport around the gold play disc, gold-filled ranges; amber status only while playing.",
+      "html": "<div class=\"ds-player\"><div class=\"ds-track\"><div class=\"ds-cover\"><span></span></div><div class=\"ds-now\"><strong>Preview one</strong><span>SoundHelix demonstration</span><em>Playing</em></div></div><div class=\"ds-controls\"><button class=\"ds-transport\" aria-label=\"Previous\"><svg viewBox=\"0 0 24 24\" width=\"19\" height=\"19\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6l-9 6 9 6zM6 6v12\"/></svg></button><button class=\"ds-play\" aria-label=\"Pause\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"currentColor\"><path d=\"M7 5h3.5v14H7zM13.5 5H17v14h-3.5z\"/></svg></button><button class=\"ds-transport\" aria-label=\"Next\"><svg viewBox=\"0 0 24 24\" width=\"19\" height=\"19\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 6l9 6-9 6zM18 6v12\"/></svg></button></div><div class=\"ds-progress\"><span>1:12</span><i style=\"--fill:38%\"></i><span>3:40</span></div></div>",
+      "css": ".ds-player { display: grid; grid-template-columns: minmax(180px,1fr) auto minmax(200px,1.6fr); align-items: center; gap: 28px; height: 80px; padding: 0 24px; border-top: 1px solid var(--line, rgba(236,228,211,0.11)); background: var(--surface, #0b0e13); color: var(--ivory, #ece4d3); font-family: var(--sans, 'Schibsted Grotesk', sans-serif); } .ds-track { display: flex; align-items: center; gap: 14px; min-width: 0; } .ds-cover { position: relative; flex: none; width: 50px; height: 50px; border-radius: 50%; background: #16181d; box-shadow: inset 0 0 0 1px var(--line-strong, rgba(236,228,211,0.22)); animation: ds-spin 5.4s linear infinite; } .ds-cover span { position: absolute; inset: 32%; border-radius: 50%; background: #88746a; } .ds-cover::after { content: ''; position: absolute; inset: 18%; border: 1px solid var(--line, rgba(236,228,211,0.11)); border-radius: 50%; } @keyframes ds-spin { to { transform: rotate(360deg); } } .ds-now { display: grid; gap: 1px; min-width: 0; } .ds-now strong { font-size: 14.5px; font-weight: 600; } .ds-now span { color: var(--ivory-dim, #bdb5a5); font-size: 13px; } .ds-now em { color: var(--amber, #d68a4b); font-size: 12px; font-style: normal; } .ds-controls { display: flex; align-items: center; gap: 10px; } .ds-transport { display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: none; color: var(--ivory-dim, #bdb5a5); cursor: pointer; transition: color 160ms, background 160ms, transform 160ms; } .ds-transport:hover { color: var(--ivory, #ece4d3); background: rgba(236,228,211,0.06); } .ds-transport:active { transform: scale(0.92); } .ds-play { display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--gold, #c8a96e); color: var(--ground, #08090c); cursor: pointer; transition: background 160ms, transform 160ms cubic-bezier(0.16,1,0.3,1); } .ds-play:hover { background: var(--gold-hi, #dcc08a); } .ds-play:active { transform: scale(0.94); background: var(--gold-lo, #9e8452); } .ds-play:focus-visible, .ds-transport:focus-visible { outline: 1px solid var(--gold, #c8a96e); outline-offset: 4px; } .ds-progress { display: flex; align-items: center; gap: 12px; color: var(--mute, #8c8679); font-size: 12.5px; font-variant-numeric: tabular-nums; } .ds-progress i { flex: 1; height: 3px; border-radius: 2px; background: linear-gradient(to right, var(--gold, #c8a96e) var(--fill), rgba(236,228,211,0.16) var(--fill)); } @media (prefers-reduced-motion: reduce) { .ds-cover { animation: none; } }"
+    },
+    {
+      "name": "Track Row",
+      "kind": "custom",
+      "refersTo": "track-play",
+      "description": "Hairline-divided preview row; playing row fills the ring gold and shows amber bars.",
+      "html": "<ol class=\"ds-tracks\"><li><button class=\"ds-row\"><span class=\"ds-idx\">01</span><span class=\"ds-main\"><b>Preview one</b><small>SoundHelix</small></span><span class=\"ds-year\">2009</span><span class=\"ds-tp\"><svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"currentColor\"><path d=\"M7 4.5v15l12-7.5z\"/></svg></span></button></li><li><button class=\"ds-row is-playing\"><span class=\"ds-idx\">02</span><span class=\"ds-main\"><b>Preview two <i class=\"ds-bars\"><i></i><i></i><i></i></i></b><small>SoundHelix</small></span><span class=\"ds-year\">2009</span><span class=\"ds-tp\"><svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"currentColor\"><path d=\"M7 5h3.5v14H7zM13.5 5H17v14h-3.5z\"/></svg></span></button></li></ol>",
+      "css": ".ds-tracks { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line, rgba(236,228,211,0.11)); font-family: var(--sans, 'Schibsted Grotesk', sans-serif); } .ds-row { display: grid; grid-template-columns: 30px 1fr auto 40px; align-items: center; gap: 16px; width: 100%; min-height: 72px; padding: 0 6px; border: 0; border-bottom: 1px solid var(--line, rgba(236,228,211,0.11)); background: none; color: var(--ivory, #ece4d3); text-align: left; cursor: pointer; transition: background 160ms; } .ds-row:hover { background: rgba(236,228,211,0.035); } .ds-idx, .ds-year { color: var(--mute, #8c8679); font-size: 13px; font-variant-numeric: tabular-nums; } .ds-main { display: grid; gap: 3px; } .ds-main b { font-size: 15px; font-weight: 500; } .ds-main small { color: var(--mute, #8c8679); font-size: 13px; } .ds-tp { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--line-strong, rgba(236,228,211,0.22)); border-radius: 50%; transition: border-color 160ms, background 160ms, color 160ms; } .ds-row:hover .ds-tp { border-color: var(--gold, #c8a96e); color: var(--gold, #c8a96e); } .ds-row.is-playing b { color: var(--gold-hi, #dcc08a); } .ds-row.is-playing .ds-tp { border-color: var(--gold, #c8a96e); background: var(--gold, #c8a96e); color: var(--ground, #08090c); } .ds-row:focus-visible { outline: 1px solid var(--gold, #c8a96e); outline-offset: 2px; } .ds-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; margin-left: 6px; } .ds-bars i { width: 2px; height: 100%; border-radius: 1px; background: var(--amber, #d68a4b); transform-origin: bottom; animation: ds-bar 1s cubic-bezier(0.16,1,0.3,1) infinite alternate; } .ds-bars i:nth-child(2) { animation-delay: -0.35s; } .ds-bars i:nth-child(3) { animation-delay: -0.7s; } @keyframes ds-bar { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "search-field",
+      "description": "Borderless didone input over a hairline that turns gold on focus.",
+      "html": "<label class=\"ds-search\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"><circle cx=\"11\" cy=\"11\" r=\"6\"/><path d=\"M20 20l-4.5-4.5\"/></svg><input type=\"search\" placeholder=\"Country, artist, genre, decade\" /></label>",
+      "css": ".ds-search { display: flex; align-items: center; gap: 16px; border-bottom: 1px solid var(--line-strong, rgba(236,228,211,0.22)); color: var(--mute, #8c8679); transition: border-color 160ms; } .ds-search:focus-within { border-color: var(--gold, #c8a96e); } .ds-search input { flex: 1; min-width: 0; padding: 10px 0 16px; border: 0; outline: 0; background: none; color: var(--ivory, #ece4d3); font: 400 36px/1.15 var(--display, 'Bodoni Moda', serif); caret-color: var(--gold, #c8a96e); } .ds-search input::placeholder { color: var(--mute, #8c8679); }"
+    },
+    {
+      "name": "Icon Button",
+      "kind": "button",
+      "refersTo": "icon-button",
+      "description": "38px hairline circle for utility actions (About, Close).",
+      "html": "<button class=\"ds-icon-btn\" aria-label=\"About\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M9.8 9.6a2.3 2.3 0 1 1 3.3 2.1c-.7.4-1.1.9-1.1 1.7M12 16.5h.01\"/></svg></button>",
+      "css": ".ds-icon-btn { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--line-strong, rgba(236,228,211,0.22)); border-radius: 50%; background: none; color: var(--ivory-dim, #bdb5a5); cursor: pointer; transition: color 160ms, border-color 160ms, transform 160ms; } .ds-icon-btn:hover { color: var(--ivory, #ece4d3); border-color: var(--gold, #c8a96e); } .ds-icon-btn:active { transform: scale(0.94); } .ds-icon-btn:focus-visible { outline: 1px solid var(--gold, #c8a96e); outline-offset: 4px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Tuning Dial",
+    "overview": "Periodify is a listening instrument tuned by place and time. The Earth sits dead centre as the dial, held by faint hairline rings inside a single pool of midnight blue; the question stands on its left flank, the tuned station's facts on its right, and time runs beneath it as a ruled horizontal timeline with a large didone numeral for the selected decade. A flat player bar closes the frame. Everything else stays near-black, thin and quiet so the globe and the type carry the room.\n\nThe register is cinematic and editorial: record-sleeve didone display over a plain, precise grotesk, warm ivory on near-black, 1px ivory hairlines in place of boxes, and one muted gold mark per cluster that tells the eye what to touch. Surfaces are flat. Depth comes from the midnight pool, a sparse static star dust masked around the globe, and the textured Earth itself (smooth polar ice band, no sun glint, no atmosphere rim by default). Density is moderate: every viewport surfaces specific facts (country, coordinates, genres, artists, decade note, sources), never mood alone.\n\nConfirmed rejections from the owner's direction: no split hero (copy left, globe right), no card grid, no neon, no excessive gradients or glow, no monospace.",
+    "keyCharacteristics": [
+      "Centred globe dial, flanked by copy and station columns, timeline ruled beneath.",
+      "Near-black ground, one midnight pool, warm ivory type in four steps.",
+      "Muted gold as the single actionable element per cluster; amber for live playback only; muted red for errors only.",
+      "Bodoni Moda for display and decade numerals; Schibsted Grotesk for UI and reading; tabular figures where numbers tick or compare.",
+      "1px ivory hairlines and pill or circular controls; flat surfaces; drawn SVG icons on a 24px grid at 1.5 stroke."
+    ],
+    "rules": [
+      { "name": "The One Gold Rule", "body": "Each cluster (station panel, timeline, player, track row) carries exactly one gold element at rest. Gold means \"act here\"; it never decorates.", "section": "colors" },
+      { "name": "The Live Amber Rule", "body": "Amber appears only while audio is actually playing. If nothing is playing, there is no amber on screen.", "section": "colors" },
+      { "name": "The Red Means Broken Rule", "body": "Red is reserved for failure states. Pending or unresearched places are shown in mute, never red.", "section": "colors" },
+      { "name": "The Didone For Record Rule", "body": "Bodoni Moda is for things you would print on a sleeve: the question, places, decades, quotes, headings. Every control and fact is Schibsted Grotesk.", "section": "typography" },
+      { "name": "The Sentence Case Rule", "body": "Labels are small, sentence case and mute. No uppercase tracking, no mono caps, no kickers above headings.", "section": "typography" },
+      { "name": "The No-Glow Rule", "body": "Shadows are soft black falloffs beneath floating layers. Nothing glows: no coloured shadows, no bloom, no atmosphere rim on the Earth by default.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep the globe centred as the dial with the question and the station flanking it; time runs as a horizontal ruler beneath.",
+      "Do give each cluster exactly one gold element, and use gold-hi on hover and gold-lo on press.",
+      "Do reserve amber for audio that is playing and red for failures.",
+      "Do set places, decades, quotes and headings in Bodoni Moda, and every control and fact in Schibsted Grotesk with tabular figures where numbers tick.",
+      "Do separate content with 1px ivory hairlines (0.11, or 0.22 for control borders and key rules) instead of boxes.",
+      "Do draw icons as SVG on the 24px, 1.5-stroke sprite grid.",
+      "Do label previews as previews and pending places as being traced, in mute."
+    ],
+    "donts": [
+      "Don't split the hero into copy left and globe right, or lay content out as a card grid.",
+      "Don't use neon, coloured glows, bloom or extra gradients; the midnight pool is the only field.",
+      "Don't introduce a monospace face, uppercase tracked labels or kickers above headings.",
+      "Don't use gold for decoration, or put two gold elements in one cluster.",
+      "Don't add drop shadows to flat surfaces; shadows belong to floating layers only."
+    ]
+  }
+}

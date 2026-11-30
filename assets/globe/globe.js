@@ -1,4 +1,4 @@
-// Radiooo globe — realistic Earth, tuned for a near-black UI.
+// Periodify globe — realistic Earth, tuned for a near-black UI.
 // Usage:
 //   import { createGlobe } from './globe.js';
 //   const globe = createGlobe(document.getElementById('globe'), {
@@ -23,6 +23,8 @@ const DEFAULTS = {
   rings: false,       // orbit lines + satellite dots (off: the globe stands alone)
   crystals: false,    // floating glass shards (off)
   graticule: false,
+  atmosphere: false,        // thin sun-side rim of air around the limb
+  atmosphereStrength: 0.45,
   markers: [],
   maxPixelRatio: 2,
   initialView: { lat: 20, lon: 10 },
@@ -49,9 +51,13 @@ const EARTH_FRAG = /* glsl */ `
   void main(){
     vec3 N = normalize(vN), V = normalize(vV), L = normalize(sunDir);
     vec3 day = texture2D(dayMap, vUv).rgb;
+    // the hand-drawn caps break into shards above ~65 deg; replace that band with one smooth ice field before lighting
+    float ay = abs(vUv.y - 0.5) * 2.0;
+    float polar = smoothstep(0.70, 0.78, ay);
+    day = mix(day, vec3(0.46, 0.51, 0.57), polar);
     vec3 night = texture2D(nightMap, vUv).rgb;
     float spec = texture2D(specMap, vUv).r;
-    float cl = texture2D(cloudMap, vUv + vec2(cloudShift + 0.0007, -0.0005)).a;
+    float cl = texture2D(cloudMap, vUv + vec2(cloudShift + 0.0007, -0.0005)).a * (1.0 - polar);
     float ndl = dot(N, L);
     float lit = smoothstep(-0.10, 0.30, ndl);
 
@@ -59,8 +65,6 @@ const EARTH_FRAG = /* glsl */ `
     vec3 col = day * (ambient + max(ndl, 0.0) * 1.12);
     col *= 1.0 - cl * 0.38 * lit;                       // cloud shadows
 
-    vec3 H = normalize(L + V);
-    col += vec3(1.0, 0.88, 0.76) * pow(max(dot(N, H), 0.0), 160.0) * spec * lit * 0.40 * (1.0 - cl);
 
     col += night * (1.0 - smoothstep(-0.08, 0.10, ndl)) * 0.85 * (1.0 - cl * 0.75);
 
@@ -74,7 +78,7 @@ const CLOUD_FRAG = /* glsl */ `
   varying vec2 vUv; varying vec3 vN; varying vec3 vV;
   void main(){
     vec3 N = normalize(vN), L = normalize(sunDir), V = normalize(vV);
-    float a = texture2D(cloudMap, vUv).a;
+    float a = texture2D(cloudMap, vUv).a * (1.0 - smoothstep(0.66, 0.78, abs(vUv.y - 0.5) * 2.0));
     float ndl = dot(N, L);
     float lit = 0.03 + 0.97 * smoothstep(-0.12, 0.35, ndl);
     vec3 c = mix(vec3(0.85, 0.9, 1.0), vec3(1.0), smoothstep(0.0, 0.6, ndl)) * lit;
@@ -229,6 +233,10 @@ export function createGlobe(container, userOpts = {}) {
     uniforms: { sunDir: { value: sunDir }, strength: { value: 0.7 } },
   });
   const atmo = new THREE.Mesh(new THREE.SphereGeometry(1.16, 96, 64), atmoMat);
+  if (opts.atmosphere) {
+    atmoMat.uniforms.strength.value = opts.atmosphereStrength;
+    scene.add(atmo);
+  }
 
   // --- orbit rings + satellites (stay in scene space, so they frame the globe while it spins)
   const orbitGroup = new THREE.Group();
@@ -329,9 +337,14 @@ export function createGlobe(container, userOpts = {}) {
     // shortest way around in longitude
     const targetY = -lon * DEG;
     let dy = ((targetY - view.rotY + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
-    fly = { t: 0, dur: duration, fx: view.rotX, fy: view.rotY, tx: Math.max(-1.2, Math.min(1.2, lat * DEG)), dy };
+    const tx = Math.max(-1.2, Math.min(1.2, lat * DEG));
     zoomTarget = z;
     view.velX = view.velY = 0;
+    if (!(duration > 0)) { // instant move (reduced motion): a zero duration would divide by zero in the frame loop
+      fly = null; view.rotX = tx; view.rotY += dy; applyView();
+      return;
+    }
+    fly = { t: 0, dur: duration, fx: view.rotX, fy: view.rotY, tx, dy };
   }
 
   // --- interaction -------------------------------------------------------------
