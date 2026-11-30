@@ -1,10 +1,10 @@
-# Radiooo
+# Periodify
 
-Radiooo is a browser-based musical time machine: rotate a supplied textured Earth, select a country, choose a decade, read a short editorial context, and play a technical audio preview from the archive.
+Periodify (formerly Radiooo) is a browser-based musical time machine: rotate a supplied textured Earth, select a country, choose a decade, read a short editorial context, and play a technical audio preview from the archive.
 
 ## Run locally
 
-This first release intentionally has no build step or package install. It uses browser ES modules from public CDNs so it can be opened as a small static site.
+There is no build step or package install. It uses browser ES modules (three.js is vendored; topojson-client, d3-geo, world-atlas and Google Fonts load from public CDNs), so it runs as a small static site.
 
 From the project directory, use any static file server (ES modules and the country-data request need HTTP rather than `file://`):
 
@@ -19,7 +19,7 @@ If Python is not installed, VS Code Live Server or another static server works a
 ## Architecture
 
 - `index.html` — semantic app shell and accessible controls.
-- `styles.css` — design tokens, responsive composition, dock, player, timeline, and reduced-motion rules.
+- `styles.css` — design tokens, responsive composition, top bar, station panel, decade timeline, player, and reduced-motion rules.
 - `app.js` — shared state, supplied globe integration, geographic country lookup, timeline, archive panels, search, saved discoveries, UI navigation, and audio-player integration.
 - `audio.js` — native audio controller with loading, buffering, playback, seeking, volume, error, and completion states.
 - `assets/globe/globe.js` — supplied custom Earth renderer, wired through the import map in `index.html`.
