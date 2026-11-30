@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radiooo globe — demo</title>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js" } }
+</script>
+<style>
+  :root { --ink:#121211; --cream:#f2ece1; --ember:#e8764b; --peach:#f2a382; --mute:#8a8478; --line:#2a2a26; }
+  html,body { margin:0; height:100%; background:radial-gradient(120% 90% at 50% 40%, #1a1b1a 0%, var(--ink) 60%); color:var(--cream); font-family:Inter,system-ui,sans-serif; overflow:hidden; }
+  #globe { position:fixed; inset:0; }
+  .label { position:fixed; font:500 10px/1 ui-monospace,"JetBrains Mono",Menlo,monospace; letter-spacing:.16em; text-transform:uppercase; color:var(--mute); }
+  #hint { left:50%; bottom:116px; transform:translateX(-50%); }
+  #hint b { color:var(--peach); font-weight:500; }
+  #now { right:48px; top:96px; border-left:1px solid var(--ember); padding-left:14px; }
+  #now h2 { margin:8px 0 6px; font:400 22px/1.1 "Playfair Display",Georgia,serif; color:var(--cream); letter-spacing:0; text-transform:none; }
+  #now span { color:var(--mute); }
+  #cities { position:fixed; left:48px; bottom:48px; display:flex; gap:8px; flex-wrap:wrap; max-width:60vw; }
+  #cities button { all:unset; cursor:pointer; padding:8px 14px; border:1px solid var(--line); border-radius:999px; font:500 10px/1 ui-monospace,monospace; letter-spacing:.14em; text-transform:uppercase; color:var(--mute); }
+  #cities button:hover, #cities button[aria-pressed=true] { color:var(--cream); border-color:var(--ember); }
+</style>
+</head>
+<body>
+<div id="globe"></div>
+<div id="hint" class="label"><b>⇠⇢</b>&nbsp; drag to explore &nbsp;—&nbsp; click a country</div>
+<div id="now" class="label">Currently exploring<h2 id="place">—</h2><span id="coords">&nbsp;</span></div>
+<div id="cities"></div>
+
+<script type="module">
+  import { createGlobe } from './globe.js';
+
+  const CITIES = [
+    ['London', 51.5, -0.1], ['New York', 40.7, -74.0], ['Rio', -22.9, -43.2], ['Lagos', 6.5, 3.4],
+    ['Mumbai', 19.1, 72.9], ['Tokyo', 35.7, 139.7], ['Sydney', -33.9, 151.2], ['Kingston', 18.0, -76.8],
+  ];
+  const fmt = (lat, lon) => `${Math.abs(lat).toFixed(1)}° ${lat >= 0 ? 'N' : 'S'}  ·  ${Math.abs(lon).toFixed(1)}° ${lon >= 0 ? 'E' : 'W'}`;
+  const $ = (id) => document.getElementById(id);
+
+  const globe = createGlobe($('globe'), {
+    markers: CITIES.map(([id, lat, lon]) => ({ id, lat, lon })),
+    initialView: { lat: 22, lon: 8 },
+    onPick: ({ lat, lon }) => {
+      $('place').textContent = 'Selected point';
+      $('coords').textContent = fmt(lat, lon);
+      globe.flyTo(lat, lon, { duration: 1.2 });
+    },
+  });
+  window.__globe = globe;
+
+  const box = $('cities');
+  for (const [name, lat, lon] of CITIES) {
+    const b = document.createElement('button');
+    b.textContent = name; b.setAttribute('aria-pressed', 'false');
+    b.onclick = () => {
+      box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', 'false'));
+      b.setAttribute('aria-pressed', 'true');
+      $('place').textContent = name; $('coords').textContent = fmt(lat, lon);
+      globe.setActiveMarker(name); globe.flyTo(lat, lon);
+    };
+    box.appendChild(b);
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<!doctype html><meta charset=utf-8>
+<script type=importmap>{"imports":{"three":"./vendor/three.module.js"}}</script>
+<style>html,body{margin:0;background:transparent}#g{position:fixed;inset:0}</style>
+<div id=g></div>
+<script type=module>
+import { createGlobe } from './globe.js';
+const q = new URLSearchParams(location.search);
+window.__g = createGlobe(document.getElementById('g'), {
+  autoRotate:false, graticule:false, markers:[], maxPixelRatio:1,
+  initialView:{lat:+q.get('lat'), lon:+q.get('lon')},
+});
+window.__g.zoomTo(1.2);
+</script>
