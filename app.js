@@ -211,6 +211,7 @@ function renderAll({ animate = false } = {}) { renderTimeline(); renderStation(a
 function renderArchiveStats() {
   const researched = Object.keys(COUNTRY_META).length;
   $('archiveStats').innerHTML = `<span><b>${researched}</b> countries with notes</span><span><b>${DECADES.length}</b> decades, 1900 to now</span><span>Every country selectable</span>`;
+  $('introPlaces').textContent = `${researched} countries with notes · ${DECADES.length} decades`;
 }
 
 // ---------------------------------------------------------------- globe
@@ -241,6 +242,8 @@ function initGlobe() {
       const meta = metaFor();
       flyToPlace(meta.lat, meta.lng, 0);
       earth.setActiveMarker(matchCountry(state.country));
+      // draw a couple of frames so textures are on the GPU, then rest while the opening scene covers the Earth
+      requestAnimationFrame(() => requestAnimationFrame(syncGlobeRunning));
     } catch (error) {
       $('globeWrap').classList.add('globe-fallback');
       $('globe').innerHTML = '<div class="fallback-earth"><span>The Earth could not load.<br />Search still reaches every place.</span></div>';
@@ -249,6 +252,12 @@ function initGlobe() {
     }
   })();
 }
+// threshold.js reports whether the globe is behind the opening scene; no point rendering it there
+function syncGlobeRunning() {
+  if (!earth || !state.globeReady) return;
+  if (window.periodifyThreshold?.globeVisible === false) earth.pause(); else earth.resume();
+}
+document.addEventListener('periodify:globe-visibility', syncGlobeRunning);
 function setStatus(text, mode) { $('appStatus').textContent = text; document.body.classList.toggle('earth-online', mode === 'online'); document.body.classList.toggle('earth-offline', mode === 'offline'); }
 // Keep the camera tilt modest so high-latitude places sit above centre instead of turning the pole toward the viewer.
 const VIEW_TILT_LIMIT = 25;
@@ -371,7 +380,10 @@ function setView(view) {
   if (view === 'saved') { renderSaved(); requestAnimationFrame(() => $('closeSaved').focus()); }
 }
 function scrollToContext() { $('exploreContent').scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' }); $('exploreContent').focus({ preventScroll: true }); }
-function scrollToTop() { window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' }); }
+// "top" of the app is the end of the opening runway; the very top of the page is the opening itself
+function appTop() { return window.periodifyThreshold?.appTop() ?? 0; }
+function scrollToTop() { window.scrollTo({ top: appTop(), behavior: reducedMotion ? 'auto' : 'smooth' }); }
+function scrollToOpening() { window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' }); }
 
 function openDiscovery(country, decade) {
   state.decade = decade;
@@ -421,7 +433,7 @@ function renderSearch(query) {
 
 // ---------------------------------------------------------------- events
 function bindEvents() {
-  $('homeButton').addEventListener('click', () => { setView('home'); scrollToTop(); });
+  $('homeButton').addEventListener('click', () => { setView('home'); scrollToOpening(); });
   $('aboutButton').addEventListener('click', () => $('aboutDialog').showModal());
   $('closeAbout').addEventListener('click', () => $('aboutDialog').close());
   $('aboutDialog').addEventListener('click', (event) => { if (event.target === $('aboutDialog')) $('aboutDialog').close(); });

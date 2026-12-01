@@ -19,30 +19,51 @@
   <body>
     <a class="skip-link" href="#exploreContent">Skip to the context</a>
 
+    <header class="topbar" id="topbar">
+      <button class="wordmark" id="homeButton" aria-label="Periodify, back to the opening">
+        <svg class="wordmark-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.25" /><circle cx="12" cy="12" r="6.25" /><circle class="wordmark-dot" cx="12" cy="12" r="2" /></svg>
+        <span>Periodify</span>
+      </button>
+
+      <nav class="main-nav" aria-label="Main">
+        <button class="nav-item active" data-view="home" aria-current="page"><svg class="ui-icon"><use href="./assets/icons/sprite.svg#home"></use></svg><span>Globe</span></button>
+        <button class="nav-item" data-view="explore"><svg class="ui-icon"><use href="./assets/icons/sprite.svg#explore"></use></svg><span>Context</span></button>
+        <button class="nav-item" data-view="search"><svg class="ui-icon"><use href="./assets/icons/sprite.svg#search"></use></svg><span>Search</span></button>
+        <button class="nav-item" data-view="saved"><svg class="ui-icon"><use href="./assets/icons/sprite.svg#saved"></use></svg><span>Saved</span></button>
+      </nav>
+
+      <div class="topbar-end">
+        <span class="status" aria-live="polite"><span class="status-dot" aria-hidden="true"></span><span id="appStatus">Earth loading</span></span>
+        <button class="icon-button" id="aboutButton" aria-label="About Periodify"><svg class="ui-icon"><use href="./assets/icons/sprite.svg#help"></use></svg></button>
+      </div>
+    </header>
+
     <main class="app-shell" id="top">
+      <!-- the opening scene and the app share one pinned frame; scrolling through the runway carries one into the other -->
+      <div class="threshold" id="threshold">
+      <section class="intro" id="intro" aria-labelledby="introTitle">
+        <div class="intro-media" aria-hidden="true">
+          <img class="intro-image" id="introImage" src="./assets/hero/turntable.jpg" width="1456" height="816" alt="" fetchpriority="high" decoding="async" />
+          <div class="intro-shade"></div>
+          <div class="intro-dim"></div>
+          <div class="intro-grain"></div>
+        </div>
+        <span class="intro-aperture" aria-hidden="true"></span>
+        <div class="intro-copy">
+          <h1 class="intro-title" id="introTitle"><span class="line"><span>The world,</span></span><span class="line"><span><em>as it</em> sounded.</span></span></h1>
+          <p class="intro-lede">Choose a country, choose a decade, and hear what shaped it, from 1900 to now.</p>
+        </div>
+        <div class="intro-foot">
+          <p class="intro-note">From 1900 to now</p>
+          <button class="intro-cue" id="introCue"><span class="intro-cue-line" aria-hidden="true"></span><span>Scroll to discover</span></button>
+          <p class="intro-note intro-note-end" id="introPlaces"></p>
+        </div>
+      </section>
+
       <section class="hero" aria-label="Periodify globe explorer">
-        <header class="topbar">
-          <button class="wordmark" id="homeButton" aria-label="Periodify, return to the globe">
-            <svg class="wordmark-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.25" /><circle cx="12" cy="12" r="6.25" /><circle class="wordmark-dot" cx="12" cy="12" r="2" /></svg>
-            <span>Periodify</span>
-          </button>
-
-          <nav class="main-nav" aria-label="Main">
-            <button class="nav-item active" data-view="home" aria-current="page"><svg class="ui-icon"><use href="./assets/icons/sprite.svg#home"></use></svg><span>Globe</span></button>
-            <button class="nav-item" data-view="explore"><svg class="ui-icon"><use href="./assets/icons/sprite.svg#explore"></use></svg><span>Context</span></button>
-            <button class="nav-item" data-view="search"><svg class="ui-icon"><use href="./assets/icons/sprite.svg#search"></use></svg><span>Search</span></button>
-            <button class="nav-item" data-view="saved"><svg class="ui-icon"><use href="./assets/icons/sprite.svg#saved"></use></svg><span>Saved</span></button>
-          </nav>
-
-          <div class="topbar-end">
-            <span class="status" aria-live="polite"><span class="status-dot" aria-hidden="true"></span><span id="appStatus">Earth loading</span></span>
-            <button class="icon-button" id="aboutButton" aria-label="About Periodify"><svg class="ui-icon"><use href="./assets/icons/sprite.svg#help"></use></svg></button>
-          </div>
-        </header>
-
         <div class="stage">
           <div class="hero-copy">
-            <h1>Where did the sound begin?</h1>
+            <h2 class="hero-title">Where did the sound begin?</h2>
             <p class="hero-lede">Spin the world, pick a decade, and find the music that shaped a place.</p>
             <p class="hero-stats" id="archiveStats"></p>
           </div>
@@ -82,6 +103,8 @@
           </div>
         </section>
       </section>
+      <div class="threshold-runway" id="thresholdRunway" aria-hidden="true"></div>
+      </div>
 
       <section class="context" id="exploreContent" aria-label="Context and listening" tabindex="-1">
         <article class="history-panel" id="historyPanel">
@@ -160,6 +183,8 @@
     </dialog>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+    <noscript><style>.threshold .hero { clip-path: none; pointer-events: auto; } .intro { display: none; }</style></noscript>
+    <script type="module" src="./threshold.js"></script>
     <script type="module" src="./app.js"></script>
   </body>
 </html>
