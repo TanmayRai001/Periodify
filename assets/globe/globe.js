@@ -475,6 +475,7 @@ export function createGlobe(container, userOpts = {}) {
     }
 
     renderer.render(scene, camera);
+    opts.onFrame?.();
   }
 
   // --- load textures, then start ---------------------------------------------------------------
@@ -511,6 +512,16 @@ export function createGlobe(container, userOpts = {}) {
       return xyzToLatLon(w.x, w.y, w.z);
     },
     resize,
+    // where a lat/lon sits on screen right now (client pixels), and whether it faces the viewer
+    project(lat, lon) {
+      const local = new THREE.Vector3(...latLonToXYZ(lat, lon, 1.004));
+      const world = earthGroup.localToWorld(local.clone());
+      const centre = earthGroup.getWorldPosition(new THREE.Vector3());
+      const facing = world.clone().sub(centre).dot(camera.position.clone().sub(world)) > 0;
+      const ndc = world.clone().project(camera);
+      const rect = renderer.domElement.getBoundingClientRect();
+      return { x: rect.left + (ndc.x + 1) / 2 * rect.width, y: rect.top + (1 - ndc.y) / 2 * rect.height, visible: facing };
+    },
     renderer, scene, camera,
     dispose() {
       cancelAnimationFrame(raf); ro.disconnect();

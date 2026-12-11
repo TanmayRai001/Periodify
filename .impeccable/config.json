@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-11T13:21:01.842Z",
+        "reason": "agent verified: styles.css sets every heading in index.html at 21px to 156px against 15px body, at least 1.4x; the detector does not resolve the clamp() font shorthands"
+      }
+    ]
+  }
+}

@@ -1,12 +1,12 @@
 # Periodify
 
-Periodify (formerly Radiooo) is a browser-based musical time machine: rotate a supplied textured Earth, select a country, choose a decade, read a short editorial context, and play a technical audio preview from the archive.
+Periodify (formerly Radiooo) is a cinematic atlas of musical history. It opens on a full-screen photograph, fades through charcoal into a large interactive Earth, and lets you choose a place and a decade, listen to real recordings from them, read sourced notes, and compare two places side by side.
 
 ## Run locally
 
 There is no build step or package install. It uses browser ES modules (three.js is vendored; topojson-client, d3-geo, world-atlas and Google Fonts load from public CDNs), so it runs as a small static site.
 
-From the project directory, use any static file server (ES modules and the country-data request need HTTP rather than `file://`):
+From the project directory, use any static file server (ES modules and the data requests need HTTP rather than `file://`):
 
 ```bash
 python -m http.server 4174
@@ -14,28 +14,40 @@ python -m http.server 4174
 
 Then open <http://localhost:4174>.
 
-If Python is not installed, VS Code Live Server or another static server works as well.
+## How the page unfolds
+
+1. **Opening** (`threshold.js`): a close-up of a spinning record and the headline. Scrolling through the runway plays one timeline: the headline fades and drifts up, the photograph darkens and scales very slightly, the scene settles into charcoal with one thin gold ring behind where the Earth will be, the Earth fades up with its blue atmosphere, then navigation, the atlas copy and the player arrive in turn. Every frame is a pure function of the scroll position, so scrolling back reverses it, and nothing blocks interaction. Reduced motion replaces it with a cross-fade. `reveal.js` fades each section below the atlas in once as it arrives.
+2. **Atlas**: the Earth, with eight featured places (United States, Japan, India, United Kingdom, France, Spain, Germany, Russia). Choosing a place, on the globe or the list, draws a line from that point to three notes: the place, the decade there, and a song.
+3. **Eras**: a 3D carousel of the 13 decades from the 1900s to now (click, arrow keys, swipe).
+4. **Listening room**: a vinyl record carrying the real cover art, a waveform drawn from the audio actually playing, and the recordings for the place and decade.
+5. **Beyond the music**: notes for the place and decade, each with its source.
+6. **Compare**: two place-and-decade pairs side by side.
+
+## Photo credit
+
+The opening photograph, `assets/hero/spinning-record.jpg`, is ["Spinnin' Record" by Jack Hamilton](https://commons.wikimedia.org/wiki/File:Spinnin%27_Record_(Unsplash).jpg), released under CC0 (originally on Unsplash).
 
 ## Architecture
 
-- `index.html` — semantic app shell and accessible controls.
-- `styles.css` — design tokens, responsive composition, top bar, station panel, decade timeline, player, and reduced-motion rules.
-- `app.js` — shared state, supplied globe integration, geographic country lookup, timeline, archive panels, search, saved discoveries, UI navigation, and audio-player integration.
-- `audio.js` — native audio controller with loading, buffering, playback, seeking, volume, error, and completion states.
-- `assets/globe/globe.js` — supplied custom Earth renderer, wired through the import map in `index.html`.
+- `index.html`: the page, top bar, player, dialogs.
+- `styles.css`: design tokens and every section, including responsive and reduced-motion rules.
+- `threshold.js`: the opening and its single scroll-driven timeline. Imports nothing, so it runs before the globe code arrives.
+- `reveal.js`: one-time, staggered fade-ins for the sections below the atlas.
+- `app.js`: state, globe integration, country lookup, panels, carousel, listening room, stories, comparison, search, saved discoveries and the player.
+- `audio.js`: native audio controller with loading, buffering, playback, seeking, volume, error and completion states.
+- `assets/globe/globe.js`: the Earth renderer, wired through the import map in `index.html`.
 
-### Adding archive content
+## Data, and how it is checked
 
-1. Add a country to `COUNTRY_META` with `coords`, `lat`, `lng`, `overview`, `genres`, and `artists`.
-2. Add a verified track catalogue and source metadata to `DEMO_TRACKS` or a future archive data module.
-3. Link the contextual note to a source in `renderHistory()` when a more specific source is available.
+- `data/songs.json` comes from `tools/resolve-songs.py` (European candidates are in `tools/candidates_europe.py`). A few early recordings and hand-checked replacements were merged directly, so a full rebuild may not reproduce them all; keep the committed file. It looks up a hand-picked list of candidates in Apple's public iTunes Search API and keeps a song under a decade **only when the catalogue's release date falls inside that decade**. Live takes, remixes, instrumentals and karaoke versions are rejected. Dropped candidates and the reason are written to `tools/songs-rejected.json`. Previews are Apple's 30-second clips and link to Apple Music.
+- `tools/add-archive-recordings.py` adds dated early recordings that Apple's catalogue lacks, from Wikimedia Commons (files marked public domain) and the Internet Archive (78s and Library of Congress National Jukebox discs dated before 1926): Russia, the United Kingdom, Germany, Spain and Japan. They play in full, are labelled with their source, and carry the year the archive states. The script skips entries already in `data/songs.json`, so it can be rerun after a full rebuild.
+- `data/notes.json` holds one short note per place and decade, each paraphrased from the Wikipedia article it cites. `tools/fetch-sources.py` fetches those article summaries into `tools/sources.json`, and `tools/build-notes.py` holds the notes and writes the JSON. A decade whose source says nothing about it gets no note.
+- Where nothing passes the checks, the site says so ("not traced yet") rather than guessing.
 
-The current audio previews are SoundHelix demonstration files and are labelled as preview sources in the player data. Historical context is deliberately concise and links to public reference archives rather than presenting invented listening statistics.
+To rebuild the songs (about ten minutes, because the API is rate-limited):
 
-## Notes
+```bash
+python tools/resolve-songs.py
+```
 
-- Country selection is backed by the supplied globe's lat/lon picking and the `world-atlas` geographic polygons.
-- Supplied day, night, cloud, and specular maps are served from `assets/globe/textures/`.
-- Supplied icon SVGs and sprite are served from `assets/icons/` and used by the wordmark, help, dock, globe hint, transport, and volume controls.
-- The current audio previews are technical SoundHelix samples, not historical songs, and are labelled accordingly.
-- Without network access, the layout remains available; remote audio playback will report a truthful error state.
+No API keys or secrets are used anywhere.
