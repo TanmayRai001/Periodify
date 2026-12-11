@@ -1,0 +1,367 @@
+{
+ "meta": {
+  "rule": "Each note paraphrases the Wikipedia summary it cites. Decades without a note are not yet researched."
+ },
+ "notes": {
+  "United States of America": {
+   "1900": {
+    "text": "Ragtime's syncopated, “ragged” rhythm, born in African American communities, was at the height of its popularity, and Scott Joplin was its best-known composer.",
+    "more": "Joplin made his name with rags such as “Maple Leaf Rag” and “The Entertainer”; James Scott and Joseph Lamb also wrote in the style.",
+    "source": {
+     "title": "Ragtime, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ragtime"
+    }
+   },
+   "1910": {
+    "text": "American popular song was largely written and sold by Tin Pan Alley, the publishers and songwriters gathered on West 28th Street in Manhattan.",
+    "more": "The name first meant one block of 28th Street between Fifth and Sixth Avenues, and came to stand for the business that dominated the country's popular music in the late 19th and early 20th centuries.",
+    "source": {
+     "title": "Tin Pan Alley, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Tin_Pan_Alley"
+    }
+   },
+   "1920": {
+    "text": "The Jazz Age began: jazz, born in New Orleans mainly out of African American culture, and its dances found an audience far beyond the United States.",
+    "more": "The period ran from 1920 into the early 1930s, and jazz became part of wider cultural change whose influence lasted long after it.",
+    "source": {
+     "title": "Jazz Age, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Jazz_Age"
+    }
+   },
+   "1930": {
+    "text": "Swing, a danceable big-band style of jazz, grew out of the early 1930s and took over American popular music from the middle of the decade.",
+    "more": "Bandleaders such as Fletcher Henderson and Benny Goodman led the swing era, roughly 1935 to 1946, when soloists improvised over arranged melodies and dancers did the Lindy Hop.",
+    "source": {
+     "title": "Swing music, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Swing_music"
+    }
+   },
+   "1940": {
+    "text": "Bebop, a fast and harmonically restless style of jazz built for virtuoso improvisation, took shape in the early to mid-1940s.",
+    "more": "It moved through rapid chord changes and key changes, with angular melodies and substitute chords.",
+    "source": {
+     "title": "Bebop, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Bebop"
+    }
+   },
+   "1950": {
+    "text": "Rock and roll, blending rhythm and blues with gospel, jazz, boogie-woogie, country and other styles, got its name in 1954.",
+    "more": "Its roots run back through blues records of the 1920s and country records of the 1930s; the genre itself took shape in the late 1940s and early 1950s.",
+    "source": {
+     "title": "Rock and roll, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Rock_and_roll"
+    }
+   },
+   "1960": {
+    "text": "Motown, the Detroit label Berry Gordy founded as Tamla Records in 1959, was incorporated as the Motown Record Corporation in 1960.",
+    "more": "Its name joins “motor” and “town”, a nickname for Detroit, then the centre of the American car industry.",
+    "source": {
+     "title": "Motown, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Motown"
+    }
+   },
+   "1970": {
+    "text": "Disco, a dance music and subculture that grew out of American urban nightlife at the end of the 1960s, was built on a four-on-the-floor beat.",
+    "more": "Its sound brought together syncopated basslines, strings, horns, electric pianos, synthesizers and electric rhythm guitars.",
+    "source": {
+     "title": "Disco, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Disco"
+    }
+   },
+   "1980": {
+    "text": "Hip-hop's “golden age” began in the late 1980s, building on the advances of the middle of the decade with experimental music and eclectic sampling.",
+    "more": "The period, running into the mid-1990s, is remembered for its variety, invention and influence on the genre's growth and mainstream success.",
+    "source": {
+     "title": "Golden age hip-hop, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Golden_age_hip-hop"
+    }
+   },
+   "1990": {
+    "text": "Grunge, an alternative rock from Washington State, above all Seattle and Olympia, fused punk and heavy metal with distorted guitars and inward-looking lyrics.",
+    "more": "It had emerged in the mid-1980s and drew on indie rock bands such as Sonic Youth, Pixies and Dinosaur Jr.",
+    "source": {
+     "title": "Grunge, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Grunge"
+    }
+   },
+   "2000": {
+    "text": "As hip-hop spread beyond New York, Southern cities such as Atlanta, Houston, New Orleans, Miami and Memphis became hubs with a bass-heavy sound of their own.",
+    "more": "Southern hip-hop leaned on live or synthesized instruments rather than sampling, and on chants and heavily processed singing.",
+    "source": {
+     "title": "Southern hip-hop, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Southern_hip-hop"
+    }
+   },
+   "2010": {
+    "text": "Trap, a hip-hop style from the Southern United States named after the Atlanta “trap house”, builds minimal beats from synthesized drums, skittering hi-hats and long, booming 808 kicks.",
+    "more": "Its modern sound had emerged by 1999; the word turns up in lyrics from 1991.",
+    "source": {
+     "title": "Trap music, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Trap_music"
+    }
+   }
+  },
+  "Japan": {
+   "1920": {
+    "text": "Ryūkōka, the name now given to Japanese popular music from the late 1920s to the early 1960s, took some of its roots from Western classical music.",
+    "more": "Sung legato rather than with the ornamented kobushi technique, it later divided into enka and Japanese pops.",
+    "source": {
+     "title": "Ryūkōka, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ry%C5%ABk%C5%8Dka"
+    }
+   },
+   "1950": {
+    "text": "Kayōkyoku, which The Japan Times called “standard Japanese pop” or “Shōwa-era pop”, was the popular music that later became the base of J-pop.",
+    "more": "",
+    "source": {
+     "title": "Kayōkyoku, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kay%C5%8Dkyoku"
+    }
+   },
+   "1960": {
+    "text": "Group Sounds bands fused Western rock with Japanese kayōkyoku and became popular in the mid to late 1960s.",
+    "more": "Their production techniques are regarded as pioneering for modern Japanese popular music.",
+    "source": {
+     "title": "Group sounds, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Group_sounds"
+    }
+   },
+   "1970": {
+    "text": "Happy End, the folk rock band of Haruomi Hosono, Takashi Matsumoto, Eiichi Ohtaki and Shigeru Suzuki (1969–1972), sounded avant-garde to most listeners at the time.",
+    "more": "They are credited with laying the foundation for Japanese rock.",
+    "source": {
+     "title": "Happy End (band), Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Happy_End_(band)"
+    }
+   },
+   "1980": {
+    "text": "City pop, a loose blend of funk, disco, R&B, AOR and soft rock that emerged in the mid-1970s, peaked in the 1980s alongside Japan's economic boom.",
+    "more": "It was tied to new technology: the Walkman, cars with cassette decks and FM stereo, and electronic instruments.",
+    "source": {
+     "title": "City pop, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/City_pop"
+    }
+   },
+   "1990": {
+    "text": "Shibuya-kei, an indie scene from Tokyo in the late 1980s and early 1990s, built pop out of quotation and sampling, drawing especially on 1960s Western pop.",
+    "more": "Its musicians often sounded nothing alike; what they shared was a taste for kitsch, fusion and artifice.",
+    "source": {
+     "title": "Shibuya-kei, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Shibuya-kei"
+    }
+   },
+   "2000": {
+    "text": "J-pop, known in Japan simply as “pops”, had entered the mainstream in the 1990s and replaced kayōkyoku as the name for Japanese popular music.",
+    "more": "It draws both on traditional Japanese music and on global pop and rock of the 1960s.",
+    "source": {
+     "title": "J-pop, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/J-pop"
+    }
+   },
+   "2010": {
+    "text": "Vocaloid, a singing-voice synthesizer first sold in 2004, came out of research by Yamaha and Pompeu Fabra University in Barcelona.",
+    "more": "Songs written for it became a style of their own; later acts are described as blending J-pop with Vocaloid music.",
+    "source": {
+     "title": "Vocaloid, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Vocaloid"
+    }
+   },
+   "2020": {
+    "text": "Yoasobi, the duo of producer Ayase and singer Ikura formed in 2019, turns short stories into songs under the slogan “novel into music”.",
+    "more": "Their fast, intricately built songs are often described as a blend of J-pop and Vocaloid music.",
+    "source": {
+     "title": "Yoasobi, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Yoasobi"
+    }
+   }
+  },
+  "India": {
+   "1900": {
+    "text": "Gauhar Jaan of Kolkata, known as the “gramophone girl”, became India's first celebrity singer and was among the first recorded on 78 rpm discs, around 1902.",
+    "more": "",
+    "source": {
+     "title": "Gauhar Jaan, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gauhar_Jaan"
+    }
+   },
+   "1940": {
+    "text": "The film songs of this period are playback songs: a singer records the song, and an actor lip-syncs it on screen, so the voice is heard but never seen.",
+    "more": "The singer is told the emotional situation of the scene so the voice can carry it.",
+    "source": {
+     "title": "Playback singer, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Playback_singer"
+    }
+   },
+   "1960": {
+    "text": "The composer duo Shankar–Jaikishan, working from 1949 to 1971, brought a new orchestral richness to Hindi film music across 136 films.",
+    "more": "They wrote for singers including Mukesh, Mohammed Rafi, Lata Mangeshkar, Asha Bhosle and Kishore Kumar, often with the lyricist Shailendra.",
+    "source": {
+     "title": "Shankar–Jaikishan, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Shankar%E2%80%93Jaikishan"
+    }
+   },
+   "1970": {
+    "text": "R. D. Burman, nicknamed Pancham, scored 331 films between the 1960s and the 1990s and is counted among the greatest Hindi film composers.",
+    "more": "He worked above all with Kishore Kumar, Lata Mangeshkar, Asha Bhosle and Mohammed Rafi, and with lyricists such as Gulzar and Anand Bakshi.",
+    "source": {
+     "title": "R. D. Burman, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/R._D._Burman"
+    }
+   },
+   "2000": {
+    "text": "A. R. Rahman, composing mainly for Tamil and Hindi cinema, won two Academy Awards and two Grammy Awards among many honours.",
+    "more": "The Government of India awarded him the Padma Bhushan in 2010.",
+    "source": {
+     "title": "A. R. Rahman, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/A._R._Rahman"
+    }
+   },
+   "1950": {
+    "text": "Hindi film songs, born of the song-and-dance routines of Indian cinema, make up the greater part of Indian popular music.",
+    "more": "They draw on classical and modern sources alike and are part of everyday life across North India, heard in markets, shops, buses and trains.",
+    "source": {
+     "title": "Hindi film music, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Hindi_film_music"
+    }
+   },
+   "1980": {
+    "text": "Bappi Lahiri popularised synthesised disco in Indian film music and was among its most popular composers through the 1980s and 1990s.",
+    "more": "He scored hits in Hindi, Telugu and Bengali films, and often sang his own songs.",
+    "source": {
+     "title": "Bappi Lahiri, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Bappi_Lahiri"
+    }
+   },
+   "1990": {
+    "text": "Indipop is pop music made in India apart from film soundtracks, though it stays closely linked to cinema.",
+    "more": "It is also tied to Pakistani pop and to the Asian Underground scene in Britain.",
+    "source": {
+     "title": "Indian pop, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Indian_pop"
+    }
+   },
+   "2010": {
+    "text": "Indian hip-hop, often called desi hip-hop or DHH, combines hip-hop with the influences of the Indian subcontinent.",
+    "more": "The term “desi hip-hop” comes from the rapper Bohemia; “desi” refers to the South Asian diaspora.",
+    "source": {
+     "title": "Indian hip-hop, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Indian_hip-hop"
+    }
+   },
+   "2020": {
+    "text": "Arijit Singh, who rose as a playback singer, is described by critics as one of the most influential and commercially successful voices in Indian music.",
+    "more": "He is known for an emotive style across many genres.",
+    "source": {
+     "title": "Arijit Singh, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Arijit_Singh"
+    }
+   }
+  },
+  "United Kingdom": {
+   "1900": {
+    "text": "Music hall, the mix of popular songs, comedy and speciality acts that was Britain's best-loved stage entertainment, was in its last years before the First World War.",
+    "more": "After 1918 the halls rebranded their shows as variety.",
+    "source": {
+     "title": "Music hall, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Music_hall"
+    }
+   },
+   "1910": {
+    "text": "“It's a Long Way to Tipperary”, a music hall song, was first performed in 1912 by Jack Judge and credited to Judge and Harry Williams.",
+    "more": "Who really wrote it has long been disputed.",
+    "source": {
+     "title": "It's a Long Way to Tipperary, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/It's_a_Long_Way_to_Tipperary"
+    }
+   },
+   "1920": {
+    "text": "Popular jazz and dance music took shape in Britain's dance halls and hotel ballrooms: the British dance band, through the 1920s and 1930s.",
+    "more": "",
+    "source": {
+     "title": "Dance band, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Dance_band"
+    }
+   },
+   "1930": {
+    "text": "The crooner and dance-band guitarist Al Bowlly was Britain's most popular singer for most of the 1930s.",
+    "more": "He recorded more than a thousand songs, heard by millions in Britain and beyond, and found success in the United States too.",
+    "source": {
+     "title": "Al Bowlly, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Al_Bowlly"
+    }
+   },
+   "1940": {
+    "text": "Vera Lynn, the “Forces' Sweetheart”, sang to Britain through the Second World War, on the radio and at outdoor concerts for troops in Egypt, India and Burma.",
+    "more": "",
+    "source": {
+     "title": "Vera Lynn, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Vera_Lynn"
+    }
+   },
+   "1950": {
+    "text": "Skiffle is a folk music drawing on American folk, blues, country, bluegrass and jazz, played on a mix of shop-bought and homemade instruments.",
+    "more": "",
+    "source": {
+     "title": "Skiffle, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Skiffle"
+    }
+   },
+   "1960": {
+    "text": "In the mid-1960s British rock and pop acts, led by the Beatles and the Rolling Stones, became hugely popular in the United States: the British Invasion.",
+    "more": "Solo artists such as Donovan and Dusty Springfield were part of it, and it fed the rising counterculture on both sides of the Atlantic.",
+    "source": {
+     "title": "British Invasion, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/British_Invasion"
+    }
+   },
+   "1970": {
+    "text": "Punk rock emerged in the mid-1970s: short, fast songs with stripped-down sound and anti-establishment themes, rejecting overproduced arena rock.",
+    "more": "Many bands made and distributed their own records through independent labels.",
+    "source": {
+     "title": "Punk rock, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Punk_rock"
+    }
+   },
+   "1980": {
+    "text": "From the summer of 1982 British synth-pop and New Pop acts surged in the United States, with MTV, launched in 1981, as the main catalyst.",
+    "more": "The wave peaked in 1983 and lasted through much of the decade.",
+    "source": {
+     "title": "Second British Invasion, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Second_British_Invasion"
+    }
+   },
+   "1990": {
+    "text": "Britpop made bright, catchy alternative rock out of 1960s British guitar pop, with lyrics about national identity, partly as a reaction against grunge and shoegaze.",
+    "more": "It brought British alternative rock into the mainstream and became part of “Cool Britannia”.",
+    "source": {
+     "title": "Britpop, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Britpop"
+    }
+   },
+   "2000": {
+    "text": "Grime emerged in London in the early 2000s out of UK garage: rapid breakbeats around 140 beats per minute, jagged electronics and MCs at the centre.",
+    "more": "Its lyrics often depict the grit of city life; it also draws on jungle, dancehall and hip-hop.",
+    "source": {
+     "title": "Grime music, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Grime_music"
+    }
+   },
+   "2010": {
+    "text": "UK drill grew out of Brixton in South London from 2013, joining the aesthetic of Chicago drill to British road rap.",
+    "more": "Its blunt lyrics have prompted debate in London about links to knife crime.",
+    "source": {
+     "title": "UK drill, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/UK_drill"
+    }
+   },
+   "2020": {
+    "text": "Afroswing, built by African and Afro-Caribbean communities in the UK from the mid-2010s on dancehall and Afrobeats, has put many artists into the British charts.",
+    "more": "",
+    "source": {
+     "title": "Afroswing, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Afroswing"
+    }
+   }
+  }
+ }
+}

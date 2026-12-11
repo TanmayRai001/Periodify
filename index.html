@@ -26,8 +26,10 @@
       </button>
 
       <nav class="main-nav" aria-label="Main">
-        <button class="nav-item active" data-view="home" aria-current="page"><svg class="ui-icon"><use href="./assets/icons/sprite.svg#home"></use></svg><span>Globe</span></button>
-        <button class="nav-item" data-view="explore"><svg class="ui-icon"><use href="./assets/icons/sprite.svg#explore"></use></svg><span>Context</span></button>
+        <button class="nav-item active" data-view="home" aria-current="page"><svg class="ui-icon"><use href="./assets/icons/sprite.svg#globe"></use></svg><span>Atlas</span></button>
+        <button class="nav-item" data-view="eras"><svg class="ui-icon"><use href="./assets/icons/sprite.svg#time-machine"></use></svg><span>Eras</span></button>
+        <button class="nav-item nav-wide" data-view="explore"><svg class="ui-icon"><use href="./assets/icons/sprite.svg#vinyl"></use></svg><span>Listen</span></button>
+        <button class="nav-item nav-wide" data-view="compare"><svg class="ui-icon"><use href="./assets/icons/sprite.svg#explore"></use></svg><span>Compare</span></button>
         <button class="nav-item" data-view="search"><svg class="ui-icon"><use href="./assets/icons/sprite.svg#search"></use></svg><span>Search</span></button>
         <button class="nav-item" data-view="saved"><svg class="ui-icon"><use href="./assets/icons/sprite.svg#saved"></use></svg><span>Saved</span></button>
       </nav>
@@ -48,10 +50,9 @@
           <div class="intro-dim"></div>
           <div class="intro-grain"></div>
         </div>
-        <span class="intro-aperture" aria-hidden="true"></span>
         <div class="intro-copy">
-          <h1 class="intro-title" id="introTitle"><span class="line"><span>The world,</span></span><span class="line"><span><em>as it</em> sounded.</span></span></h1>
-          <p class="intro-lede">Choose a country, choose a decade, and hear what shaped it, from 1900 to now.</p>
+          <h1 class="intro-title" id="introTitle"><span class="line"><span>Every place</span></span><span class="line"><span>has a <em>soundtrack.</em></span></span></h1>
+          <p class="intro-lede">Travel through time. Discover the music that shaped the world.</p>
         </div>
         <div class="intro-foot">
           <p class="intro-note">From 1900 to now</p>
@@ -60,79 +61,112 @@
         </div>
       </section>
 
-      <section class="hero" aria-label="Periodify globe explorer">
-        <div class="stage">
-          <div class="hero-copy">
-            <h2 class="hero-title">Where did the sound begin?</h2>
-            <p class="hero-lede">Spin the world, pick a decade, and find the music that shaped a place.</p>
-            <p class="hero-stats" id="archiveStats"></p>
-          </div>
+      <section class="hero atlas" aria-label="The musical atlas">
+        <div class="atlas-copy">
+          <h2 class="atlas-title">Where did the sound <em>begin?</em></h2>
+          <p class="atlas-lede">Turn the Earth and choose a place, or start with one of the eight traced decade by decade.</p>
+          <ul class="atlas-places" id="atlasPlaces" aria-label="Researched countries"></ul>
+          <p class="atlas-note" id="archiveStats"></p>
+        </div>
 
-          <div class="globe-wrap" id="globeWrap">
-            <div class="globe-rings" aria-hidden="true"></div>
+        <div class="globe-wrap" id="globeWrap">
+          <span class="globe-halo" id="globeHalo" aria-hidden="true"></span>
+          <div class="globe-stage" id="globeStage">
             <div id="globe" role="img" aria-label="Interactive Earth. Drag to rotate and click a country to explore its music history. Search reaches the same places."></div>
             <p class="globe-caption" id="globeCaption" aria-hidden="true"><svg class="ui-icon"><use href="./assets/icons/sprite.svg#drag"></use></svg><span id="globeHint">Drag to turn the Earth · click a country</span></p>
           </div>
-
-          <aside class="station" id="locationChip" aria-label="Current place and decade" aria-live="polite">
-            <div class="station-body" id="stationBody">
-              <h2 class="station-country" id="chipCountry">United Kingdom</h2>
-              <p class="station-meta"><span id="chipCoordinates">51.5° N · 0.1° W</span><span class="station-sep" aria-hidden="true"></span><span id="stationDecade">2020s</span></p>
-              <p class="station-note" id="stationNote"></p>
-              <dl class="station-facts">
-                <div><dt>Genres</dt><dd id="stationGenres"></dd></div>
-                <div><dt>Artists to trace</dt><dd id="stationArtists"></dd></div>
-                <div><dt><span id="stationDecadeLabel">The 2020s</span><span class="dt-scope"> · archive-wide</span></dt><dd id="stationDecadeNote"></dd></div>
-              </dl>
-              <p class="station-footnote">Decade notes describe the period across the whole archive.</p>
-            </div>
-            <div class="station-actions">
-              <button class="button-primary" id="listenButton"><svg class="ui-icon"><use href="./assets/icons/sprite.svg#play"></use></svg><span>Play a preview</span></button>
-              <button class="button-text" id="readContext"><span>Read the context</span><svg class="ui-icon"><use href="./assets/icons/sprite.svg#arrow-right"></use></svg></button>
-            </div>
-          </aside>
         </div>
 
-        <section class="timeline" aria-label="Choose a decade">
-          <div class="timeline-readout">
-            <strong class="readout-decade" id="selectedDecade"><span>2020s</span></strong>
-            <span class="readout-range" id="decadeRange">2020 – now</span>
-          </div>
-          <div class="ruler">
-            <div class="ruler-track" id="timelineList" role="radiogroup" aria-label="Decades from 1900 to now"></div>
-          </div>
-        </section>
+        <svg class="atlas-leader" id="atlasLeader" aria-hidden="true"><path id="leaderPath" pathLength="1" /><circle id="leaderDot" r="3.5" /></svg>
+
+        <aside class="atlas-panels" id="atlasPanels" aria-label="The place you chose" hidden>
+          <article class="panel panel-place" id="panelPlace">
+            <button class="icon-button panel-close" id="closePanels" aria-label="Close the place notes"><svg class="ui-icon"><use href="./assets/icons/sprite.svg#close"></use></svg></button>
+            <h3 class="panel-country" id="chipCountry">United Kingdom</h3>
+            <p class="panel-meta"><span id="chipCoordinates"></span><span class="panel-sep" aria-hidden="true"></span><span id="chipRegion"></span></p>
+            <p class="panel-note" id="stationNote"></p>
+            <dl class="panel-facts">
+              <div><dt>Genres</dt><dd id="stationGenres"></dd></div>
+              <div><dt>Artists to trace</dt><dd id="stationArtists"></dd></div>
+            </dl>
+          </article>
+          <article class="panel panel-era" id="panelEra">
+            <h3 class="panel-label"><span id="stationDecadeLabel">The 2020s</span> <span class="panel-label-sub" id="stationEraScope">here</span></h3>
+            <p class="panel-era-note" id="stationDecadeNote"></p>
+            <button class="button-text" id="changeEra"><span>Choose another era</span><svg class="ui-icon"><use href="./assets/icons/sprite.svg#arrow-right"></use></svg></button>
+          </article>
+          <article class="panel panel-listen" id="panelListen">
+            <div class="panel-song" id="panelSong"></div>
+            <div class="panel-actions">
+              <button class="button-primary" id="listenButton"><svg class="ui-icon"><use href="./assets/icons/sprite.svg#play"></use></svg><span>Play</span></button>
+              <button class="button-text" id="readContext"><span>Listening room</span><svg class="ui-icon"><use href="./assets/icons/sprite.svg#arrow-right"></use></svg></button>
+            </div>
+          </article>
+        </aside>
       </section>
       <div class="threshold-runway" id="thresholdRunway" aria-hidden="true"></div>
       </div>
 
-      <section class="context" id="exploreContent" aria-label="Context and listening" tabindex="-1">
-        <article class="history-panel" id="historyPanel">
-          <div class="context-head">
-            <div class="history-content" id="historyContent"></div>
-            <button class="button-text collapse-toggle" id="collapseHistory" aria-expanded="true" aria-controls="historyDetails"><span>Collapse</span><svg class="ui-icon"><use href="./assets/icons/sprite.svg#chevron-up"></use></svg></button>
-          </div>
-          <div id="historyDetails">
-            <div class="history-details" id="historyFacts"></div>
-            <p class="source-line" id="sourceLine"></p>
-          </div>
-        </article>
+      <section class="archive" id="decadeArchive" aria-labelledby="archiveTitle">
+        <div class="section-head">
+          <h2 class="section-title" id="archiveTitle">Choose your <em>era.</em></h2>
+          <p class="section-sub"><span id="archivePlace">United Kingdom</span> · thirteen decades, 1900 to now</p>
+        </div>
+        <div class="carousel" id="carousel">
+          <div class="carousel-stage" id="timelineList" role="radiogroup" aria-label="Decades from 1900 to now"></div>
+        </div>
+        <div class="carousel-controls">
+          <button class="round-button" id="eraPrev" aria-label="Earlier decade"><svg class="ui-icon"><use href="./assets/icons/sprite.svg#chevron-left"></use></svg></button>
+          <div class="carousel-dots" id="eraDots" aria-hidden="true"></div>
+          <button class="round-button" id="eraNext" aria-label="Later decade"><svg class="ui-icon"><use href="./assets/icons/sprite.svg#chevron-right"></use></svg></button>
+        </div>
+      </section>
 
-        <section class="tracks-panel" aria-labelledby="tracksHeading">
-          <div class="tracks-heading">
-            <div>
-              <h2 id="tracksHeading">United Kingdom · 2020s</h2>
-              <p class="tracks-sub"><span id="trackCount">3 previews</span> · technical playback samples from SoundHelix, not recordings from this place or decade.</p>
-            </div>
-            <button class="save-button" id="saveDiscovery" aria-label="Save this discovery" aria-pressed="false"><svg class="ui-icon"><use href="./assets/icons/sprite.svg#heart"></use></svg><span>Save</span></button>
+      <section class="listening" id="exploreContent" aria-labelledby="listenTitle" tabindex="-1">
+        <div class="listening-stage">
+          <div class="vinyl" id="vinyl" aria-hidden="true">
+            <canvas class="vinyl-wave" id="waveform"></canvas>
+            <div class="vinyl-disc"><div class="vinyl-label" id="vinylLabel"></div></div>
           </div>
-          <ol class="track-list" id="trackList"></ol>
-        </section>
+          <div class="listening-copy">
+            <h2 class="listening-title" id="listenTitle">The listening room</h2>
+            <p class="listening-sub" id="listenSub"></p>
+            <dl class="listening-facts" id="listenFacts"></dl>
+            <div class="listening-actions">
+              <button class="play-disc" id="roomPlay" aria-label="Play"><svg class="ui-icon"><use href="./assets/icons/sprite.svg#play"></use></svg></button>
+              <a class="button-text" id="appleLink" href="#" target="_blank" rel="noreferrer" hidden><span>Listen on Apple Music</span><svg class="ui-icon"><use href="./assets/icons/sprite.svg#external"></use></svg></a>
+              <button class="save-button" id="saveDiscovery" aria-label="Save this discovery" aria-pressed="false"><svg class="ui-icon"><use href="./assets/icons/sprite.svg#heart"></use></svg><span>Save</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="songs">
+          <div class="songs-head">
+            <h3 class="songs-title" id="tracksHeading">United Kingdom · 2020s</h3>
+            <p class="songs-sub" id="trackCount"></p>
+          </div>
+          <ol class="song-row" id="trackList"></ol>
+        </div>
+      </section>
+
+      <section class="stories" id="stories" aria-labelledby="storiesTitle">
+        <div class="section-head">
+          <h2 class="section-title" id="storiesTitle">Beyond the <em>music.</em></h2>
+          <p class="section-sub" id="storiesSub"></p>
+        </div>
+        <div class="story-grid" id="storyGrid"></div>
+      </section>
+
+      <section class="compare" id="compare" aria-labelledby="compareTitle">
+        <div class="section-head">
+          <h2 class="section-title" id="compareTitle">Two places, <em>side by side.</em></h2>
+          <p class="section-sub">Set a country and a decade on each side.</p>
+        </div>
+        <div class="compare-grid" id="compareGrid"></div>
       </section>
 
       <footer class="site-footer">
-        <p class="footer-line">Sound is a place, and a time.</p>
-        <p class="footer-note">Periodify is an editorial prototype. Previews are SoundHelix demonstration audio; notes link to public reference archives.</p>
+        <p class="footer-line">Every place has a soundtrack.</p>
+        <p class="footer-note">Periodify is an editorial prototype. Song previews, artwork and release dates come from Apple's public iTunes catalogue; some early recordings come from Wikimedia Commons and the Internet Archive. Notes cite their sources.</p>
       </footer>
 
       <section class="saved-panel" id="savedPanel" aria-labelledby="savedTitle" hidden>
@@ -153,9 +187,9 @@
       <div class="player-track">
         <div class="cover" id="albumArt" aria-hidden="true"><span class="cover-label"></span></div>
         <div class="now-playing">
-          <strong id="playerTitle">Choose a preview</strong>
-          <span id="playerArtist">SoundHelix demonstration</span>
-          <span class="player-status" id="playerStatus">Technical preview</span>
+          <strong id="playerTitle">Choose a song</strong>
+          <span id="playerArtist">30-second previews</span>
+          <span class="player-status" id="playerStatus">Apple Music preview</span>
         </div>
       </div>
       <div class="player-controls">
@@ -172,19 +206,20 @@
         <svg class="ui-icon" aria-hidden="true"><use href="./assets/icons/sprite.svg#volume-low"></use></svg>
         <input id="volume" class="range" type="range" min="0" max="1" step="0.01" value="0.72" aria-label="Volume" />
       </div>
-      <audio id="audio" preload="metadata"></audio>
+      <audio id="audio" preload="metadata" crossorigin="anonymous"></audio>
     </section>
 
     <dialog class="about-dialog" id="aboutDialog" aria-labelledby="aboutTitle">
       <button class="icon-button dialog-close" id="closeAbout" aria-label="Close"><svg class="ui-icon"><use href="./assets/icons/sprite.svg#close"></use></svg></button>
       <h2 id="aboutTitle">Every place has a rhythm.</h2>
-      <p>Periodify is an editorial prototype for exploring the relationship between geography, memory and music. It connects documented cultural moments with listening references, one country and one decade at a time.</p>
-      <p class="dialog-small">Audio previews are SoundHelix demonstration files, not historical recordings. Historical notes link to publicly available reference sources. Places without verified notes are marked as being traced.</p>
+      <p>Periodify is an interactive atlas of musical history: one place and one decade at a time, with real recordings and sourced notes.</p>
+      <p class="dialog-small">A song is listed under a decade only when its source dates the recording to that decade. Most are 30-second Apple Music previews; some early recordings play in full from Wikimedia Commons and the Internet Archive. Notes cite their sources, and where nothing is verified yet the archive says so instead of guessing.</p>
     </dialog>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <noscript><style>.threshold .hero { clip-path: none; pointer-events: auto; } .intro { display: none; }</style></noscript>
+    <noscript><style>.threshold .hero { opacity: 1; pointer-events: auto; } .threshold .globe-wrap { --atm: 1; } .intro { display: none; } .player { --n: 1; pointer-events: auto; } .topbar { --n: 1; }</style></noscript>
     <script type="module" src="./threshold.js"></script>
+    <script type="module" src="./reveal.js"></script>
     <script type="module" src="./app.js"></script>
   </body>
 </html>

@@ -1,14 +1,3 @@
-/** Technical playback samples, not recordings associated with a place or era. */
-export const DEMO_TRACKS = Object.freeze([1, 8, 13].map((number) => Object.freeze({
-  id: `soundhelix-song-${number}`,
-  title: `SoundHelix Song ${number}`,
-  artist: 'SoundHelix demonstration',
-  audio: `https://www.soundhelix.com/examples/mp3/SoundHelix-Song-${number}.mp3`,
-  year: null,
-  source: 'https://www.soundhelix.com/audio-examples',
-  contextAssociation: 'none: technical playback sample, not historical catalogue',
-})));
-
 const finiteTime = (value) => Number.isFinite(value) && value >= 0 ? value : 0;
 
 /** Owns one HTMLAudioElement. Callbacks receive a fresh, DOM-independent snapshot. */
